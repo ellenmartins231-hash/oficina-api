@@ -1,0 +1,16 @@
+# Ambiente virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Banco de dados
+*.db
+
+# Variáveis de ambiente
+.env
+
+# Editor
+.vscode/
