@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.db.database import get_db
@@ -13,8 +13,32 @@ router = APIRouter(prefix="/ordens-servico", tags=["Ordens de Serviço"])
 
 
 @router.get("/", response_model=list[OrdemServicoResponse])
-def listar_ordens(db: Session = Depends(get_db)):
-    return db.query(models.OrdemServico).all()
+def listar_ordens(
+    status: str | None = None,
+    veiculo_id: int | None = None,
+    pagina: int = Query(1, ge=1),
+    limite: int = Query(10, ge=1, le=100),
+    db: Session = Depends(get_db)
+):
+    consulta = db.query(models.OrdemServico)
+
+    if status:
+        consulta = consulta.filter(models.OrdemServico.status == status)
+
+    if veiculo_id:
+        consulta = consulta.filter(
+            models.OrdemServico.veiculo_id == veiculo_id
+        )
+
+    ordens = (
+        consulta
+        .order_by(models.OrdemServico.data_abertura.desc())
+        .offset((pagina - 1) * limite)
+        .limit(limite)
+        .all()
+    )
+
+    return ordens
 
 
 @router.post("/", response_model=OrdemServicoResponse, status_code=201)
@@ -53,7 +77,10 @@ def buscar_ordem(ordem_id: int, db: Session = Depends(get_db)):
     ).first()
 
     if not ordem:
-        raise HTTPException(status_code=404, detail="Ordem de serviço não encontrada")
+        raise HTTPException(
+            status_code=404,
+            detail="Ordem de serviço não encontrada"
+        )
 
     return ordem
 
@@ -69,7 +96,10 @@ def atualizar_ordem(
     ).first()
 
     if not ordem:
-        raise HTTPException(status_code=404, detail="Ordem de serviço não encontrada")
+        raise HTTPException(
+            status_code=404,
+            detail="Ordem de serviço não encontrada"
+        )
 
     veiculo = db.query(models.Veiculo).filter(
         models.Veiculo.id == dados.veiculo_id
@@ -107,7 +137,10 @@ def excluir_ordem(ordem_id: int, db: Session = Depends(get_db)):
     ).first()
 
     if not ordem:
-        raise HTTPException(status_code=404, detail="Ordem de serviço não encontrada")
+        raise HTTPException(
+            status_code=404,
+            detail="Ordem de serviço não encontrada"
+        )
 
     db.delete(ordem)
     db.commit()

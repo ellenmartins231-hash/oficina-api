@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.db.database import get_db
@@ -9,8 +9,34 @@ router = APIRouter(prefix="/veiculos", tags=["Veículos"])
 
 
 @router.get("/", response_model=list[VeiculoResponse])
-def listar_veiculos(db: Session = Depends(get_db)):
-    return db.query(models.Veiculo).all()
+def listar_veiculos(
+    marca: str | None = None,
+    modelo: str | None = None,
+    placa: str | None = None,
+    pagina: int = Query(1, ge=1),
+    limite: int = Query(10, ge=1, le=100),
+    db: Session = Depends(get_db)
+):
+    consulta = db.query(models.Veiculo)
+
+    if marca:
+        consulta = consulta.filter(models.Veiculo.marca.ilike(f"%{marca}%"))
+
+    if modelo:
+        consulta = consulta.filter(models.Veiculo.modelo.ilike(f"%{modelo}%"))
+
+    if placa:
+        consulta = consulta.filter(models.Veiculo.placa.ilike(f"%{placa}%"))
+
+    veiculos = (
+        consulta
+        .order_by(models.Veiculo.modelo)
+        .offset((pagina - 1) * limite)
+        .limit(limite)
+        .all()
+    )
+
+    return veiculos
 
 
 @router.post("/", response_model=VeiculoResponse, status_code=201)
