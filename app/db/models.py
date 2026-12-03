@@ -1,3 +1,4 @@
+from sqlalchemy import Column, Integer, String, ForeignKey, Float, DateTime, Boolean
 from sqlalchemy import Column, Integer, String, ForeignKey, Float, DateTime
 from sqlalchemy.orm import relationship
 from datetime import datetime
@@ -44,3 +45,21 @@ class OrdemServico(Base):
     veiculo_id = Column(Integer, ForeignKey("veiculos.id"), nullable=False)
 
     veiculo = relationship("Veiculo", back_populates="ordens_servico")
+
+class Usuario(Base):
+    __tablename__ = "usuarios"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nome = Column(String(100), nullable=False)
+    email = Column(String(100), unique=True, nullable=False)
+    senha_hash = Column(String(255), nullable=False)
+
+class Produto(Base):
+    __tablename__ = "produtos"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nome = Column(String(120), nullable=False)
+    descricao = Column(String(500), nullable=False)
+    categoria = Column(String(80), nullable=False)
+    imagem = Column(String(255), nullable=True)
+    ativo = Column(Boolean, default=True, nullable=False)

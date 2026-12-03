@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from app.api.routes.auth import get_usuario_atual
 from app.db.database import get_db
 from app.db import models
 from app.schemas.cliente import ClienteCreate, ClienteResponse
@@ -10,6 +11,7 @@ router = APIRouter(prefix="/clientes", tags=["Clientes"])
 
 @router.get("/", response_model=list[ClienteResponse])
 def listar_clientes(
+    usuario_atual: models.Usuario = Depends(get_usuario_atual),
     nome: str | None = None,
     email: str | None = None,
     pagina: int = Query(1, ge=1),

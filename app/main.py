@@ -1,12 +1,25 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.routes import clientes, veiculos, ordens_servico, auth, produtos
 from app.db.database import engine, Base
 from app.db import models
-from app.api.routes import clientes, veiculos, ordens_servico
+
 app = FastAPI(
     title="Oficina API",
     description="API para gerenciamento de uma oficina mecânica",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 Base.metadata.create_all(bind=engine)
@@ -14,6 +27,9 @@ Base.metadata.create_all(bind=engine)
 app.include_router(clientes.router)
 app.include_router(veiculos.router)
 app.include_router(ordens_servico.router)
+app.include_router(auth.router)
+app.include_router(produtos.router)
+
 
 @app.get("/")
 def inicio():
