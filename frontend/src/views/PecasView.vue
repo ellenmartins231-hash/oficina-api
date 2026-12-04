@@ -25,6 +25,51 @@
       </div>
     </section>
 
+    <section
+      v-if="veiculoSelecionado && anoSelecionado"
+      class="resultado-pecas"
+    >
+      <div class="resultado-pecas-intro">
+        <span class="categoria-label">RESULTADO DA CONSULTA</span>
+        <h2>Peças compatíveis com seu veículo</h2>
+        <p>
+          Consulte abaixo as peças que possuem compatibilidade cadastrada
+          para {{ veiculoSelecionado }} {{ anoSelecionado }}.
+        </p>
+      </div>
+
+      <p v-if="carregando" class="mensagem-consulta">
+        Consultando peças...
+      </p>
+
+      <p v-else-if="erroConsulta" class="mensagem-consulta mensagem-erro">
+        {{ erroConsulta }}
+      </p>
+
+      <div v-else-if="pecasCompativeis.length" class="pecas-grid">
+        <article
+          v-for="peca in pecasCompativeis"
+          :key="peca.id"
+          class="peca-card"
+        >
+          <div v-if="peca.imagem" class="peca-imagem">
+            <img :src="peca.imagem" :alt="peca.nome">
+          </div>
+
+          <div class="peca-conteudo">
+            <span class="peca-categoria">{{ peca.categoria }}</span>
+            <h3>{{ peca.nome }}</h3>
+            <p>{{ peca.descricao }}</p>
+          </div>
+        </article>
+      </div>
+
+      <p v-else class="mensagem-consulta">
+        Nenhuma peça com compatibilidade cadastrada foi encontrada
+        para este veículo e ano.
+      </p>
+    </section>
+
     <section class="catalogo-intro">
       <span class="categoria-label">CATEGORIA 01</span>
       <h2>Motor</h2>
@@ -708,7 +753,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
@@ -734,6 +779,51 @@ const veiculoSelecionado = computed(() => {
 })
 
 const anoSelecionado = computed(() => String(route.query.ano || ''))
+
+const pecasCompativeis = ref([])
+const carregando = ref(false)
+const erroConsulta = ref('')
+
+async function buscarPecasCompativeis() {
+  if (!veiculoSelecionado.value || !anoSelecionado.value) {
+    pecasCompativeis.value = []
+    erroConsulta.value = ''
+    return
+  }
+
+  carregando.value = true
+  erroConsulta.value = ''
+
+  try {
+    const parametros = new URLSearchParams({
+      modelo: veiculoSelecionado.value,
+      ano: anoSelecionado.value
+    })
+
+    const resposta = await fetch(
+      `http://127.0.0.1:8000/pecas/?${parametros.toString()}`
+    )
+
+    if (!resposta.ok) {
+      throw new Error('Não foi possível consultar as peças.')
+    }
+
+    pecasCompativeis.value = await resposta.json()
+  } catch (erro) {
+    pecasCompativeis.value = []
+    erroConsulta.value =
+      'Não foi possível conectar ao catálogo de peças. Tente novamente.'
+    console.error(erro)
+  } finally {
+    carregando.value = false
+  }
+}
+
+watch(
+  () => [route.query.veiculo, route.query.ano],
+  buscarPecasCompativeis,
+  { immediate: true }
+)
 </script>
 
 <style scoped>
@@ -801,6 +891,48 @@ const anoSelecionado = computed(() => String(route.query.ano || ''))
 .veiculo-selecionado small {
   color: #666;
   line-height: 1.5;
+}
+
+.resultado-pecas {
+  max-width: 1100px;
+  margin: 45px auto 60px;
+  padding: 0 25px;
+}
+
+.resultado-pecas-intro {
+  margin-bottom: 25px;
+}
+
+.resultado-pecas-intro h2 {
+  color: #102b68;
+  font-size: 2rem;
+  margin: 10px 0;
+}
+
+.resultado-pecas-intro p {
+  color: #555;
+  line-height: 1.7;
+}
+
+.mensagem-consulta {
+  padding: 22px;
+  background: #f5f6f8;
+  border-radius: 8px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.mensagem-erro {
+  border-left: 5px solid #d71935;
+}
+
+.peca-categoria {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #d71935;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .catalogo-intro {

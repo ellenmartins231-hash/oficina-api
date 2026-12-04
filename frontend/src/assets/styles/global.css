@@ -899,3 +899,108 @@ footer nav a:focus-visible {
     gap: 14px;
   }
 }
+/* MODO ESCURO */
+
+:root.tema-escuro {
+  color-scheme: dark;
+
+  --color-background: #111827;
+  --color-text: #e5e7eb;
+  --color-primary: #8baeff;
+  --color-primary-dark: #dbe7ff;
+  --color-white: #1f2937;
+  --color-border: #374151;
+  --color-muted: #b0bac9;
+  --color-card: #1f2937;
+  --shadow-card: 0 5px 18px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+:root.tema-escuro body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+:root.tema-escuro header:not(.site-header) {
+  background-color: #1f2937;
+}
+
+:root.tema-escuro header h1,
+:root.tema-escuro main section h2,
+:root.tema-escuro #buscar-pecas label,
+:root.tema-escuro #formulario-contato label,
+:root.tema-escuro main form label {
+  color: var(--color-primary-dark);
+}
+
+:root.tema-escuro header nav a:hover,
+:root.tema-escuro header nav a:focus-visible,
+:root.tema-escuro header nav a[aria-current="page"] {
+  background-color: #374151;
+}
+
+:root.tema-escuro #buscar-pecas,
+:root.tema-escuro #formulario-contato,
+:root.tema-escuro .grade-categorias article,
+:root.tema-escuro #orientacao-catalogo,
+:root.tema-escuro #orientacao-contato,
+:root.tema-escuro #sobre {
+  background-color: var(--color-card);
+  border-color: var(--color-border);
+}
+
+:root.tema-escuro .grade-veiculos article {
+  background-color: var(--color-card);
+  border-color: var(--color-border);
+}
+
+:root.tema-escuro .grade-veiculos article img {
+  background-color: #374151;
+}
+
+:root.tema-escuro #buscar-pecas input,
+:root.tema-escuro #buscar-pecas select,
+:root.tema-escuro #formulario-contato input,
+:root.tema-escuro #formulario-contato select,
+:root.tema-escuro #formulario-contato textarea,
+:root.tema-escuro main form input,
+:root.tema-escuro main form select,
+:root.tema-escuro main form textarea {
+  color: var(--color-text);
+  background-color: #111827;
+  border-color: #4b5563;
+}
+
+:root.tema-escuro #buscar-pecas input::placeholder,
+:root.tema-escuro #formulario-contato input::placeholder,
+:root.tema-escuro main form input::placeholder,
+:root.tema-escuro main form textarea::placeholder {
+  color: #9ca3af;
+}
+
+:root.tema-escuro #orcamento {
+  background: #263449;
+  border-color: #465a78;
+  border-left-color: var(--color-secondary);
+}
+
+:root.tema-escuro #sobre > div > p:not(:first-child),
+:root.tema-escuro .grade-categorias article p,
+:root.tema-escuro .grade-veiculos article p,
+:root.tema-escuro .grade-veiculos article li {
+  color: var(--color-muted);
+}
+
+:root.tema-escuro .grade-veiculos article a,
+:root.tema-escuro .grade-categorias article a {
+  color: #a9c2ff;
+}
+
+:root.tema-escuro .site-header {
+  background: #102b68;
+}
+
+:root.tema-escuro .site-footer {
+  background: #09133d;
+  color: #ffffff;
+}

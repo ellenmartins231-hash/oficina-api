@@ -1,3 +1,18 @@
+<script setup>
+import { onMounted, onBeforeUnmount } from 'vue';
+import { ativarTema } from './js/tema.js';
+
+let limparTema;
+
+onMounted(() => {
+  limparTema = ativarTema();
+});
+
+onBeforeUnmount(() => {
+  if (limparTema) limparTema();
+});
+</script>
+
 <template>
   <div class="site-wrapper">
     <header class="site-header">
@@ -15,6 +30,10 @@
           <RouterLink to="/feedbacks">Feedbacks</RouterLink>
           <RouterLink to="/contato" class="contact-link">Contato</RouterLink>
         </nav>
+
+        <button id="botao-tema" type="button" aria-label="Alternar tema">
+          🌙 Modo escuro
+        </button>
       </div>
     </header>
 
@@ -50,7 +69,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 20px;
 }
 
 .logo img {
@@ -89,6 +108,24 @@
   color: #d71935;
 }
 
+#botao-tema {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#botao-tema:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
 .main-content {
   flex: 1;
 }
@@ -104,7 +141,7 @@
   margin: 5px 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .header-container {
     flex-direction: column;
   }
@@ -116,7 +153,11 @@
 
 @media (max-width: 600px) {
   .main-navigation {
-    gap: 15px;
+    gap: 12px;
+  }
+
+  #botao-tema {
+    margin-top: 5px;
   }
 }
 </style>

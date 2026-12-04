@@ -1,7 +1,18 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import clientes, veiculos, ordens_servico, auth, produtos
+from app.api.routes import (
+    clientes,
+    veiculos,
+    ordens_servico,
+    auth,
+    produtos,
+    pecas,
+    veiculos_catalogo,
+    compatibilidades,
+    feedbacks
+)
+
 from app.db.database import engine, Base
 from app.db import models
 
@@ -29,6 +40,10 @@ app.include_router(veiculos.router)
 app.include_router(ordens_servico.router)
 app.include_router(auth.router)
 app.include_router(produtos.router)
+app.include_router(pecas.router)
+app.include_router(veiculos_catalogo.router)
+app.include_router(compatibilidades.router)
+app.include_router(feedbacks.router)
 
 
 @app.get("/")

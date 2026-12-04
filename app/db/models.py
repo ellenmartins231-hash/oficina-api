@@ -1,9 +1,31 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, Float, DateTime, Boolean
-from sqlalchemy import Column, Integer, String, ForeignKey, Float, DateTime
+from sqlalchemy import (
+    Column,
+    Integer,
+    String,
+    ForeignKey,
+    Float,
+    DateTime,
+    Boolean,
+    Table
+)
 from sqlalchemy.orm import relationship
 from datetime import datetime
 
 from app.db.database import Base
+
+
+# RELACIONAMENTO ENTRE PEÇAS E VEÍCULOS DO CATÁLOGO
+compatibilidades_pecas = Table(
+    "compatibilidades_pecas",
+    Base.metadata,
+    Column("peca_id", Integer, ForeignKey("pecas.id"), primary_key=True),
+    Column(
+        "veiculo_catalogo_id",
+        Integer,
+        ForeignKey("veiculos_catalogo.id"),
+        primary_key=True
+    )
+)
 
 
 class Cliente(Base):
@@ -46,6 +68,7 @@ class OrdemServico(Base):
 
     veiculo = relationship("Veiculo", back_populates="ordens_servico")
 
+
 class Usuario(Base):
     __tablename__ = "usuarios"
 
@@ -53,6 +76,7 @@ class Usuario(Base):
     nome = Column(String(100), nullable=False)
     email = Column(String(100), unique=True, nullable=False)
     senha_hash = Column(String(255), nullable=False)
+
 
 class Produto(Base):
     __tablename__ = "produtos"
@@ -63,3 +87,46 @@ class Produto(Base):
     categoria = Column(String(80), nullable=False)
     imagem = Column(String(255), nullable=True)
     ativo = Column(Boolean, default=True, nullable=False)
+
+
+# VEÍCULOS DISPONÍVEIS NO CATÁLOGO
+class VeiculoCatalogo(Base):
+    __tablename__ = "veiculos_catalogo"
+
+    id = Column(Integer, primary_key=True, index=True)
+    marca = Column(String(50), nullable=False, default="Chevrolet")
+    modelo = Column(String(50), nullable=False)
+    ano = Column(Integer, nullable=False)
+
+    pecas = relationship(
+        "Peca",
+        secondary=compatibilidades_pecas,
+        back_populates="veiculos"
+    )
+
+
+# PEÇAS DO CATÁLOGO
+class Peca(Base):
+    __tablename__ = "pecas"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nome = Column(String(120), nullable=False)
+    descricao = Column(String(500), nullable=False)
+    categoria = Column(String(80), nullable=False)
+    imagem = Column(String(255), nullable=True)
+    ativo = Column(Boolean, default=True, nullable=False)
+
+    veiculos = relationship(
+        "VeiculoCatalogo",
+        secondary=compatibilidades_pecas,
+        back_populates="pecas"
+    )
+
+class Feedback(Base):
+    __tablename__ = "feedbacks"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nome = Column(String(100), nullable=False)
+    nota = Column(Integer, nullable=False)
+    comentario = Column(String(500), nullable=False)
+    data_criacao = Column(DateTime, default=datetime.utcnow)
