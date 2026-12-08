@@ -33,7 +33,7 @@
         >
           <img
             v-if="produto.imagem"
-            :src="produto.imagem"
+            :src="imagemProduto(produto.imagem)"
             :alt="produto.nome"
           />
 
@@ -58,7 +58,16 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import API_URL from '../js/api.js';
+import API_URL from '../js/api.js'
+
+const BASE_URL = import.meta.env.BASE_URL
+
+function imagemProduto(caminho) {
+  if (!caminho) return ''
+  if (caminho.startsWith('http')) return caminho
+
+  return `${BASE_URL}${caminho.replace(/^\/+/, '')}`
+}
 
 const produtos = ref([])
 const carregando = ref(true)
