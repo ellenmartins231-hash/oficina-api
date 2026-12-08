@@ -755,6 +755,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import API_URL from '../js/api.js'
 
 const route = useRoute()
 
@@ -801,7 +802,7 @@ async function buscarPecasCompativeis() {
     })
 
     const resposta = await fetch(
-      `http://127.0.0.1:8000/pecas/?${parametros.toString()}`
+      `${API_URL}/pecas/?${parametros.toString()}`
     )
 
     if (!resposta.ok) {

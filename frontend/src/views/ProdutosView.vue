@@ -58,6 +58,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import API_URL from '../js/api.js';
 
 const produtos = ref([])
 const carregando = ref(true)
@@ -68,8 +69,7 @@ async function buscarProdutos() {
   erro.value = ''
 
   try {
-    const resposta = await fetch('http://127.0.0.1:8000/produtos/')
-
+    const resposta = await fetch(`${API_URL}/produtos/`)
     if (!resposta.ok) {
       throw new Error('Não foi possível carregar os produtos.')
     }

@@ -1,3 +1,5 @@
+
+
 <template>
   <main class="feedbacks-page">
     <section class="feedbacks-banner">
@@ -91,8 +93,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-
-const API_URL = 'http://127.0.0.1:8000/feedbacks/';
+import API_URL from '../js/api.js';
 
 const feedbacks = ref([]);
 const carregando = ref(true);
@@ -108,7 +109,7 @@ const form = ref({
 
 async function carregarFeedbacks() {
   try {
-    const resposta = await fetch(API_URL);
+    const resposta = await fetch(`${API_URL}/feedbacks/`);
 
     if (!resposta.ok) {
       throw new Error('Não foi possível carregar as avaliações.');
@@ -146,7 +147,7 @@ async function enviarFeedback() {
   mensagem.value = '';
 
   try {
-    const resposta = await fetch(API_URL, {
+    const resposta = await fetch(`${API_URL}/feedbacks/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
