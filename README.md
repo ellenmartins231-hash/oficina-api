@@ -1,236 +1,190 @@
 # Oscar Peças Serviços
 
-## Descrição do projeto
-
-O **Oscar Peças Serviços** é um portal de autopeças especializado em veículos da linha Chevrolet (GM).
-
-O objetivo do projeto é apresentar a empresa e organizar informações sobre veículos, modelos, anos e categorias de peças, facilitando a consulta dos clientes e o contato para solicitar informações e orçamentos.
-
-O projeto foi iniciado durante a disciplina de **Desenvolvimento Web 1**, com foco na construção da estrutura das páginas, organização do conteúdo, identidade visual e responsividade utilizando HTML5 e CSS3.
-
-Posteriormente, o desenvolvimento teve continuidade na disciplina de **Desenvolvimento Web 2**, quando o portal passou por uma ampliação. A estrutura inicial foi aproveitada e integrada a novas tecnologias, como Vue.js, JavaScript, Python, FastAPI e banco de dados SQLite, permitindo implementar funcionalidades mais dinâmicas e aproximar o projeto de uma aplicação web completa.
-
-Dessa forma, o portal reúne os conhecimentos trabalhados nas duas disciplinas, acompanhando a evolução do projeto desde sua primeira versão até a implementação de funcionalidades com integração entre frontend e backend.
-
-## Justificativa
-
-A escolha do tema foi baseada em uma empresa real, a Oscar Bosch Car Service, que também atua como Oscar Peças Serviços e trabalha com peças para veículos Chevrolet.
-
-Como o catálogo envolve diferentes veículos, modelos, anos e categorias de peças, o portal busca apresentar essas informações de maneira organizada e visual. A proposta é facilitar a navegação dos clientes e oferecer um caminho para entrar em contato com a empresa e solicitar um orçamento.
-
-O projeto também permite aplicar, de forma prática, os conteúdos estudados nas disciplinas de Desenvolvimento Web 1 e Desenvolvimento Web 2, envolvendo estruturação de páginas, estilização, responsividade, programação JavaScript, componentes Vue, criação de APIs e integração com banco de dados.
-
-## Objetivos
-
-- Apresentar a empresa e sua área de atuação;
-- Organizar informações sobre veículos Chevrolet;
-- Apresentar categorias de peças automotivas;
-- Facilitar a navegação e a localização das informações;
-- Disponibilizar páginas para contato e avaliação dos serviços;
-- Desenvolver funcionalidades interativas para melhorar a experiência do usuário;
-- Integrar o frontend com uma API e um banco de dados;
-- Construir uma interface adaptável a computadores, tablets e smartphones.
-
-## Público-alvo
-
-O portal é destinado principalmente a:
-
-- Proprietários de veículos Chevrolet;
-- Pessoas que procuram peças para manutenção ou reposição;
-- Clientes que já sabem qual peça estão procurando;
-- Pessoas que precisam identificar peças para determinado modelo e ano;
-- Clientes interessados em consultar informações ou solicitar orçamentos.
-
-## Evolução do projeto
-
-O desenvolvimento foi dividido em duas etapas, acompanhando os conteúdos trabalhados nas disciplinas.
-
-### Desenvolvimento Web 1 — Primeira versão
-
-Na primeira etapa, o foco foi construir a estrutura visual do portal e organizar suas páginas.
-
-Foram trabalhados:
-
-- Estruturação das páginas com HTML5;
-- Estilização com CSS3;
-- Organização dos elementos utilizando Flexbox;
-- Responsividade com media queries;
-- Identidade visual baseada nas cores da empresa;
-- Navegação entre as páginas;
-- Organização inicial do catálogo de veículos e peças.
-
-Essa etapa estabeleceu a base visual e estrutural que foi aproveitada na continuidade do projeto.
-
-### Desenvolvimento Web 2 — Ampliação e integração
-
-Na segunda etapa, o projeto deixou de ser apenas um portal com páginas estáticas e passou a incorporar funcionalidades dinâmicas e integração com o backend.
-
-A estrutura foi reorganizada utilizando Vue.js no frontend e FastAPI no backend, com Python. Também foi implementado um banco de dados SQLite para armazenar informações utilizadas pela aplicação.
-
-Entre as melhorias realizadas estão:
-
-- Criação de uma API para disponibilizar e manipular dados;
-- Integração entre frontend e backend;
-- Organização das páginas em componentes Vue;
-- Implementação de consultas de veículos e catálogo de peças;
-- Organização de categorias e informações sobre peças;
-- Cadastro e visualização de produtos;
-- Cadastro e consulta de feedbacks;
-- Implementação de pesquisa de conteúdo com JavaScript;
-- Validação de formulário com mensagens apresentadas na própria página.
-
-A continuidade permitiu aproveitar o trabalho desenvolvido anteriormente e acrescentar novos recursos sem perder a identidade visual e a proposta original do portal.
-
-## Mapa do portal
-
-```text
-Oscar Peças Serviços
-│
-├── Início
-│   ├── Apresentação da empresa
-│   ├── Destaques
-│   └── Acesso às principais áreas
-│
-├── Veículos
-│   └── Modelos Chevrolet e respectivos anos
-│
-├── Peças
-│   └── Categorias de peças automotivas
-│
-├── Produtos
-│   └── Catálogo de produtos
-│
-├── Conhecimento
-│   ├── Informações sobre sistemas automotivos
-│   ├── Pesquisa de conteúdo
-│   └── Dúvidas frequentes
-│
-├── Contato
-│   └── Formulário de contato
-│
-└── Feedbacks
-    └── Cadastro e visualização de avaliações
-```
-
-## Páginas do projeto
-
-### Início
-
-Apresenta a Oscar Peças Serviços, sua área de atuação e os principais caminhos de navegação pelo portal. Também oferece acesso às áreas de veículos, peças e produtos.
-
-### Veículos
-
-Organiza a apresentação dos veículos da linha Chevrolet, permitindo consultar modelos e anos disponíveis no catálogo.
-
-### Peças
-
-Apresenta um catálogo organizado por categorias, facilitando a consulta de peças automotivas.
-
-Entre as categorias abordadas estão:
-
-- Motor;
-- Alimentação e injeção;
-- Ignição;
-- Lubrificação;
-- Arrefecimento;
-- Freios;
-- Suspensão e direção;
-- Transmissão;
-- Sistema elétrico;
-- Outras categorias de componentes automotivos.
-
-As categorias apresentadas são uma forma de organizar visualmente o catálogo. A disponibilidade, o código e a aplicação de cada peça deverão ser confirmados com a empresa.
-
-### Produtos
-
-Apresenta produtos automotivos disponíveis no catálogo, com informações e imagens para facilitar a identificação pelos clientes.
-
-### Conhecimento
-
-Reúne informações sobre sistemas, componentes e funcionamento de diferentes partes dos veículos.
-
-A página também possui uma pesquisa para localizar assuntos específicos e uma seção de dúvidas frequentes.
-
-### Contato
-
-Disponibiliza um formulário para que os clientes possam preencher seus dados e descrever suas dúvidas ou solicitações.
-
-O formulário conta com validação dos campos utilizando JavaScript, apresentando mensagens de orientação quando as informações estão incorretas ou incompletas.
-
-### Feedbacks
-
-Permite cadastrar e visualizar avaliações dos usuários, registrando nome, nota e comentário.
-
-As informações são enviadas para a API e armazenadas no banco de dados.
-
 ## Funcionalidades com JavaScript
 
-Como parte das atividades de Desenvolvimento Web 2, foram implementadas funcionalidades interativas utilizando JavaScript, organizadas em arquivos externos dentro da pasta `frontend/src/js/`.
+# Oscar Peças Serviços
 
-### Pesquisa de conteúdo
+Projeto de desenvolvimento de um portal web para a empresa **Oscar Peças Serviços**, especializada em peças e produtos automotivos, com foco em veículos da Chevrolet.
 
-**Arquivo:** `conhecimento.js`
+O projeto foi iniciado durante a disciplina de **Desenvolvimento Web 1**, utilizando HTML, CSS e JavaScript para construir a estrutura visual do site e implementar suas primeiras funcionalidades interativas.
 
-Na página Conhecimento, foi implementado um campo de pesquisa que filtra os conteúdos apresentados de acordo com o termo digitado pelo usuário.
+Posteriormente, durante a disciplina de **Desenvolvimento Web 2**, o projeto foi ampliado e passou a contar com uma API REST, banco de dados, backend em Python com FastAPI e frontend desenvolvido com Vue.js. Dessa forma, o portal deixou de ser apenas uma página de apresentação e passou a oferecer funcionalidades integradas a uma aplicação backend.
 
-- Utiliza o evento `input`;
-- Compara o texto digitado com o conteúdo das seções;
-- Não diferencia letras maiúsculas, minúsculas ou acentos;
-- Oculta os conteúdos que não correspondem à pesquisa;
-- Apresenta uma mensagem quando nenhum resultado é encontrado.
+---
 
-### Interação nas dúvidas frequentes
+## Histórico e evolução do projeto
 
-**Arquivo:** `conhecimento.js`
+### Desenvolvimento Web 1 — Construção do portal
 
-As dúvidas frequentes permitem expandir e recolher as respostas. Ao abrir uma pergunta, as demais são fechadas automaticamente.
+Na primeira etapa, o objetivo foi desenvolver o portal da Oscar Peças Serviços utilizando:
 
-- Utiliza o evento `toggle`;
-- Manipula os elementos `<details>` da página;
-- Organiza a visualização das respostas.
+- **HTML:** estruturação das páginas e dos conteúdos.
+- **CSS:** estilização, identidade visual, organização dos elementos e responsividade.
+- **JavaScript:** implementação de funcionalidades interativas.
 
-### Validação do formulário de contato
+Foram desenvolvidas páginas para apresentar a empresa, seus veículos, peças, produtos, informações automotivas, formas de contato e feedbacks.
 
-**Arquivo:** `validacao.js`
+Também foram acrescentadas funcionalidades com JavaScript, como:
 
-Foi implementada uma validação para verificar os dados preenchidos antes de apresentar a confirmação do formulário.
+- Pesquisa de conteúdos na página de conhecimentos automotivos.
+- Filtro de peças por texto, sem diferenciar letras maiúsculas e minúsculas.
+- Mensagem informando quando nenhum resultado é encontrado.
+- Validação dos campos do formulário de contato.
+- Exibição de mensagens de erro próximas aos campos.
+- Confirmação visual após o preenchimento válido do formulário.
+- Botões de interesse em peças e produtos, direcionando o usuário para o contato com uma mensagem preenchida automaticamente.
+- Navegação entre os conteúdos dos sistemas do veículo.
 
-São verificados:
+Essas funcionalidades permitiram aplicar conceitos de manipulação do DOM, eventos, funções e validação de formulários com JavaScript.
 
-- Nome com pelo menos três caracteres;
-- E-mail com formato válido;
-- Mensagem com pelo menos dez caracteres.
+### Desenvolvimento Web 2 — Ampliação para uma aplicação web
 
-Quando existem erros, as mensagens são apresentadas próximas aos respectivos campos. Quando todos os dados estão corretos, uma confirmação é exibida na página.
+Na segunda etapa, o projeto evoluiu com a implementação de uma estrutura backend e a integração com o frontend.
 
-Essa funcionalidade realiza a validação no navegador e não representa o envio efetivo de uma mensagem para a empresa.
+Foi desenvolvida uma API REST utilizando **Python e FastAPI**, responsável por processar as requisições, aplicar validações, executar regras de negócio e realizar operações no banco de dados.
+
+O projeto também passou a utilizar **SQLAlchemy** para o mapeamento e a comunicação com o banco de dados.
+
+As principais evoluções foram:
+
+- Criação de uma API REST.
+- Implementação de operações CRUD.
+- Integração com banco de dados SQLite no ambiente local.
+- Utilização do PostgreSQL hospedado no Neon no ambiente de produção.
+- Desenvolvimento e integração do frontend com Vue.js.
+- Implementação de autenticação com JWT.
+- Proteção de endpoints que exigem autenticação.
+- Criação de filtros, pesquisas, ordenação e paginação.
+- Implementação de validações e regras de negócio no backend.
+- Publicação do frontend e do backend para acesso pela internet.
+
+---
+
+## Funcionalidades do sistema
+
+### Portal e navegação
+
+- Página inicial com apresentação da empresa.
+- Catálogo de veículos Chevrolet.
+- Consulta de veículos por modelo e ano.
+- Página de peças organizada por categorias.
+- Catálogo de produtos automotivos.
+- Página de contato.
+- Página de feedbacks.
+- Área de conhecimentos sobre sistemas e componentes automotivos.
+
+### Funcionalidades JavaScript
+
+- Pesquisa textual de conteúdos.
+- Filtro de peças por nome ou descrição.
+- Ocultação dos resultados que não correspondem à pesquisa.
+- Mensagem para pesquisas sem resultados.
+- Validação do formulário de contato.
+- Preenchimento automático da mensagem de contato a partir dos botões de interesse.
+- Navegação entre seções de conhecimentos automotivos com rolagem suave.
+
+Os scripts JavaScript foram organizados em arquivos externos dentro de `frontend/src/js/`, separados de acordo com suas responsabilidades:
+
+- `conhecimento.js`
+- `filtro.js`
+- `interesse.js`
+- `validacao.js`
+
+### API REST
+
+A API permite trabalhar com os dados do sistema por meio de requisições HTTP e respostas em JSON.
+
+Entre os recursos implementados estão:
+
+- Clientes.
+- Veículos.
+- Ordens de serviço.
+- Produtos.
+- Peças.
+- Catálogo de veículos.
+- Compatibilidades.
+- Feedbacks.
+- Usuários e autenticação.
+
+Foram implementadas operações de criação, consulta, atualização e exclusão de registros, incluindo consultas individuais.
+
+### Banco de dados
+
+O projeto utiliza SQLAlchemy para integrar a aplicação ao banco de dados.
+
+- **SQLite:** utilizado no ambiente local de desenvolvimento.
+- **PostgreSQL (Neon):** utilizado no ambiente de produção.
+
+Os dados são persistidos no banco, permitindo que as informações cadastradas continuem disponíveis após o encerramento da aplicação.
+
+### Validações e regras de negócio
+
+Além das validações dos dados recebidos pela API, o sistema possui regras para garantir a consistência das informações.
+
+Uma das regras implementadas está relacionada às ordens de serviço: um mesmo veículo não pode possuir duas ordens de serviço abertas simultaneamente.
+
+Quando uma tentativa de cadastro ou atualização viola essa regra, a API retorna o status HTTP `409 Conflict`, acompanhado de uma mensagem explicativa.
+
+### Filtros, pesquisas e paginação
+
+A API também disponibiliza recursos para facilitar a consulta dos registros:
+
+- Pesquisa textual.
+- Filtros por informações dos registros.
+- Ordenação dos resultados.
+- Paginação, com controle da página e da quantidade de registros retornados.
+
+### Autenticação
+
+Foi implementada autenticação utilizando JWT (JSON Web Token).
+
+O sistema possui:
+
+- Cadastro de usuários.
+- Login.
+- Geração de token de autenticação.
+- Proteção de rotas que exigem autenticação.
+- Identificação do usuário autenticado por meio do token enviado nas requisições.
+
+---
 
 ## Tecnologias utilizadas
 
 ### Frontend
 
-- **Vue.js:** criação e organização das páginas em componentes;
-- **JavaScript:** implementação das interações, filtros e validações;
-- **HTML5:** estruturação do conteúdo;
-- **CSS3:** estilização e identidade visual;
-- **Flexbox e Media Queries:** organização e adaptação do layout.
+- HTML5
+- CSS3
+- JavaScript
+- Vue.js 3
+- Vite
+- Vue Router
 
 ### Backend
 
-- **Python:** linguagem utilizada no desenvolvimento do backend;
-- **FastAPI:** criação das rotas e serviços da API;
-- **SQLite:** banco de dados utilizado para armazenar informações;
-- **SQLAlchemy:** integração entre a aplicação Python e o banco de dados.
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- JWT
 
-### Ferramentas
+### Banco de dados
 
-- **Git:** controle de versão;
-- **GitHub:** armazenamento e gerenciamento do código-fonte;
-- **Vite:** ferramenta utilizada no desenvolvimento e na compilação do frontend.
+- SQLite
+- PostgreSQL (Neon)
+
+### Ferramentas e publicação
+
+- Git
+- GitHub
+- GitHub Pages
+- Render
+- Neon
+
+---
 
 ## Estrutura do projeto
 
-A estrutura atual está organizada entre backend e frontend:
+A estrutura principal está organizada da seguinte forma:
 
 ```text
 oficina-api/
@@ -238,6 +192,7 @@ oficina-api/
 ├── app/
 │   ├── api/
 │   │   └── routes/
+│   │       ├── auth.py
 │   │       ├── clientes.py
 │   │       ├── veiculos.py
 │   │       ├── ordens_servico.py
@@ -247,119 +202,131 @@ oficina-api/
 │   │       ├── compatibilidades.py
 │   │       └── feedbacks.py
 │   │
-│   ├── db/
-│   │   ├── database.py
-│   │   └── models.py
-│   │
-│   ├── schemas/
+│   ├── models.py
+│   ├── schemas.py
+│   ├── database.py
 │   └── main.py
 │
 ├── frontend/
 │   ├── public/
-│   │   └── imagens/
 │   └── src/
 │       ├── assets/
 │       ├── components/
 │       ├── js/
 │       │   ├── conhecimento.js
+│       │   ├── filtro.js
+│       │   ├── interesse.js
 │       │   └── validacao.js
-│       ├── views/
 │       ├── router/
-│       └── main.js
+│       └── views/
 │
 ├── requirements.txt
 ├── README.md
-└── venv/
+└── ...
 ```
 
-A estrutura pode receber novos arquivos conforme a implementação de outras funcionalidades.
+*Observação: a estrutura acima apresenta os principais diretórios e arquivos do projeto, não necessariamente todos os arquivos existentes.*
 
-## Como executar o projeto
+---
 
-Para executar o portal localmente, é necessário iniciar o backend e o frontend separadamente.
+## Como executar o projeto localmente
 
-### 1. Backend
-
-Acesse a pasta principal do projeto e ative o ambiente virtual:
+### 1. Clonar o repositório
 
 ```bash
-cd ~/oficina-api
+git clone https://github.com/ellenmartins231-hash/oficina-api.git
+cd oficina-api
+```
+
+### 2. Configurar o backend
+
+Criar e ativar um ambiente virtual:
+
+```bash
+python -m venv venv
 source venv/bin/activate
 ```
 
-Inicie a API:
+Instalar as dependências:
+
+```bash
+pip install -r requirements.txt
+```
+
+Iniciar o servidor:
 
 ```bash
 python -m uvicorn app.main:app --reload
 ```
 
-A API ficará disponível em:
+O backend ficará disponível em:
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8000
+```
 
-A documentação interativa das rotas pode ser acessada em:
+### 3. Acessar a documentação da API
 
-`http://127.0.0.1:8000/docs`
+Com o backend em execução, acessar:
 
-### 2. Frontend
+```text
+http://127.0.0.1:8000/docs
+```
 
-Em outro terminal, acesse a pasta do frontend:
+A documentação interativa do FastAPI permite consultar os endpoints e testar as requisições disponíveis.
+
+### 4. Configurar o frontend
+
+Em outro terminal:
 
 ```bash
-cd ~/oficina-api/frontend
+cd frontend
 npm install
 npm run dev
 ```
 
-O portal ficará disponível em:
+O Vite disponibilizará o endereço local do frontend, normalmente:
 
-`http://localhost:5173/`
+```text
+http://localhost:5173/oficina-api/#/
+```
 
-Os dois serviços precisam permanecer em execução para que as funcionalidades que dependem da API funcionem corretamente.
+Para gerar a versão de produção:
 
-## Como testar as funcionalidades JavaScript
+```bash
+npm run build
+```
 
-1. Acesse a página Conhecimento e digite uma palavra no campo de pesquisa.
-2. Pesquise um termo que não exista para verificar a mensagem de nenhum resultado.
-3. Abra uma pergunta frequente e depois outra para verificar o fechamento automático da primeira.
-4. Acesse a página Contato e tente enviar o formulário vazio.
-5. Preencha os campos com informações inválidas para verificar as mensagens de erro.
-6. Preencha os campos corretamente e verifique a confirmação apresentada na página.
-
-## Identidade visual
-
-A identidade visual utiliza como referência as cores associadas à Oscar Peças Serviços:
-
-- **Azul:** cor predominante da interface;
-- **Branco:** utilizado para manter a leitura e a organização visual;
-- **Vermelho:** aplicado em elementos de destaque e chamadas para ação.
-
-A proposta é manter uma interface relacionada ao setor automotivo, com aparência organizada e navegação simples.
-
-## Responsividade e acessibilidade
-
-O portal é desenvolvido considerando diferentes tamanhos de tela:
-
-- Computadores;
-- Tablets;
-- Smartphones.
-
-Também são considerados aspectos de acessibilidade, como o uso de HTML semântico, textos alternativos nas imagens, identificação dos campos e mensagens visuais para orientar o usuário durante a navegação.
+---
 
 ## Publicação
 
-O código-fonte do projeto é mantido em um repositório no GitHub.
+O projeto está dividido em duas partes publicadas separadamente:
 
-A publicação do frontend pode ser realizada em uma hospedagem de páginas estáticas, como o GitHub Pages. Entretanto, como o projeto utiliza uma API desenvolvida com FastAPI e um banco de dados SQLite, o backend precisa ser hospedado separadamente para que as funcionalidades que dependem dele funcionem na versão publicada.
+**Frontend — GitHub Pages**
 
-## Status do projeto
+[https://ellenmartins231-hash.github.io/oficina-api/](https://ellenmartins231-hash.github.io/oficina-api/)
 
-**Projeto em desenvolvimento — continuidade entre Desenvolvimento Web 1 e Desenvolvimento Web 2.**
+**Backend — Render**
 
-O projeto Oscar Peças Serviços foi iniciado durante a disciplina de **Desenvolvimento Web 1**, ministrada pelo professor **Christian**, na qual foram desenvolvidas a estrutura inicial do portal, as páginas, a identidade visual e a responsividade utilizando HTML5 e CSS3.
+[https://oficina-api-nq9f.onrender.com](https://oficina-api-nq9f.onrender.com)
 
-Posteriormente, o projeto teve continuidade na disciplina de **Desenvolvimento Web 2**, ministrada pelo professor **Marco André**. Nessa etapa, a proposta foi aproveitar a base construída anteriormente e ampliar o portal com novas tecnologias e funcionalidades.
+**Documentação da API — Swagger**
 
-Foram incorporados Vue.js e JavaScript no frontend, Python e FastAPI no backend, além do banco de dados SQLite, permitindo trabalhar com integração entre as partes da aplicação, consultas, cadastros e funcionalidades interativas.
+[https://oficina-api-nq9f.onrender.com/docs](https://oficina-api-nq9f.onrender.com/docs)
 
-Assim, o Oscar Peças Serviços representa a evolução de um mesmo projeto ao longo das duas disciplinas, reunindo os conhecimentos adquiridos em cada etapa e demonstrando a aplicação prática dos conteúdos estudados.
+O frontend consome os dados disponibilizados pelo backend publicado, permitindo a integração entre a interface e a API.
+
+---
+
+## Considerações finais
+
+O desenvolvimento da Oscar Peças Serviços representa a continuidade e a evolução de um mesmo projeto ao longo das disciplinas de Desenvolvimento Web 1 e Desenvolvimento Web 2. Cada etapa teve uma contribuição importante para a construção da aplicação que existe atualmente.
+
+Em **Desenvolvimento Web 1**, foi construída a base do projeto. Através do HTML, CSS e JavaScript, foi possível estruturar as páginas, desenvolver a identidade visual, organizar os conteúdos e implementar as primeiras funcionalidades interativas. Essa etapa foi fundamental para definir a proposta do portal, compreender as necessidades da aplicação e construir uma interface com a qual o usuário pudesse interagir.
+
+Já em **Desenvolvimento Web 2**, todo esse trabalho serviu como ponto de partida para uma nova etapa de desenvolvimento. Em vez de abandonar o que havia sido construído, a proposta foi aproveitar a estrutura existente e expandir suas possibilidades. O projeto passou a contar com uma API REST desenvolvida com FastAPI, integração com bancos de dados, operações CRUD, regras de negócio, autenticação, filtros e comunicação entre frontend e backend. O frontend também foi aprimorado com Vue.js, mantendo a proposta e a identidade visual que já vinham sendo desenvolvidas.
+
+Essa continuidade demonstra a importância das duas disciplinas no resultado final. Os conhecimentos de Desenvolvimento Web 1 foram essenciais para que fosse possível avançar em Desenvolvimento Web 2, pois a aplicação já possuía uma estrutura, uma identidade e funcionalidades que puderam ser aprimoradas e integradas a novas tecnologias. Ao mesmo tempo, os conhecimentos de Desenvolvimento Web 2 permitiram transformar aquela primeira versão em uma aplicação mais completa, dinâmica e integrada.
+
+Assim, o resultado não representa dois trabalhos separados, mas a evolução de um projeto construído por etapas, em que cada disciplina teve seu papel e sua contribuição. A experiência permitiu colocar em prática diferentes conceitos do desenvolvimento web, desde a criação de interfaces e interações com o usuário até a construção de serviços, persistência de dados, autenticação e integração entre sistemas.

@@ -10,7 +10,7 @@
           Aprenda como funcionam os principais sistemas do seu Chevrolet,
           conheça seus componentes e descubra a importância da manutenção preventiva.
         </p>
-        <a href="#sistemas" class="botao-banner">Explorar conteúdos</a>
+        <a href="#" @click.prevent="irParaSecao('sistemas')" class="botao-banner">Explorar conteúdos</a>
       </div>
       <div class="banner-detalhe">⚙</div>
     </section>
@@ -35,42 +35,42 @@
       </div>
 
       <div class="sistemas-grid">
-        <a href="#motor" class="sistema-card">
+        <a href="#" @click.prevent="irParaSecao('motor')" class="sistema-card">
           <span class="sistema-icon">⚙️</span>
           <h3>Motor</h3>
           <p>Funcionamento, componentes e cuidados.</p>
           <span class="sistema-link">Conhecer conteúdo →</span>
         </a>
 
-        <a href="#freios" class="sistema-card">
+        <a href="#" @click.prevent="irParaSecao('freios')" class="sistema-card">
           <span class="sistema-icon">🛞</span>
           <h3>Freios</h3>
           <p>Segurança, frenagem e desgaste.</p>
           <span class="sistema-link">Conhecer conteúdo →</span>
         </a>
 
-        <a href="#suspensao" class="sistema-card">
+        <a href="#" @click.prevent="irParaSecao('suspensao')" class="sistema-card">
           <span class="sistema-icon">🚗</span>
           <h3>Suspensão e direção</h3>
           <p>Estabilidade, conforto e controle.</p>
           <span class="sistema-link">Conhecer conteúdo →</span>
         </a>
 
-        <a href="#arrefecimento" class="sistema-card">
+        <a href="#" @click.prevent="irParaSecao('arrefecimento')" class="sistema-card">
           <span class="sistema-icon">🌡️</span>
           <h3>Arrefecimento</h3>
           <p>Controle da temperatura do motor.</p>
           <span class="sistema-link">Conhecer conteúdo →</span>
         </a>
 
-        <a href="#eletrico" class="sistema-card">
+        <a href="#" @click.prevent="irParaSecao('eletrico')" class="sistema-card">
           <span class="sistema-icon">🔋</span>
           <h3>Sistema elétrico</h3>
           <p>Bateria, partida e componentes elétricos.</p>
           <span class="sistema-link">Conhecer conteúdo →</span>
         </a>
 
-        <a href="#transmissao" class="sistema-card">
+        <a href="#" @click.prevent="irParaSecao('transmissao')" class="sistema-card">
           <span class="sistema-icon">🔧</span>
           <h3>Transmissão</h3>
           <p>Como a força do motor chega às rodas.</p>
@@ -571,6 +571,15 @@
 
   </div>
 </template>
+
+<script setup>
+function irParaSecao(id) {
+  document.getElementById(id)?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  })
+}
+</script>
 
 <style scoped>
 .conhecimento-page {
