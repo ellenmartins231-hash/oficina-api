@@ -45,12 +45,27 @@
 
 <script setup>
 import { onMounted, onBeforeUnmount } from 'vue';
+import { useRoute } from 'vue-router';
 import { ativarValidacaoContato } from '../js/validacao.js';
+
+const route = useRoute();
 
 let limparValidacao;
 
 onMounted(() => {
   limparValidacao = ativarValidacaoContato();
+
+  const nomePeca = route.query.peca;
+  const nomeProduto = route.query.produto;
+  const campoMensagem = document.querySelector('#mensagem');
+
+  if (campoMensagem && nomePeca) {
+    campoMensagem.value =
+      `Olá! Tenho interesse na peça ${nomePeca}. Gostaria de saber mais informações.`;
+  } else if (campoMensagem && nomeProduto) {
+    campoMensagem.value =
+      `Olá! Tenho interesse no produto ${nomeProduto}. Gostaria de saber mais informações.`;
+  }
 });
 
 onBeforeUnmount(() => {

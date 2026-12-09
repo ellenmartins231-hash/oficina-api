@@ -49,6 +49,14 @@
             <h3>{{ produto.nome }}</h3>
 
             <p>{{ produto.descricao }}</p>
+
+            <button
+              type="button"
+              class="botao-interesse-produto"
+              @click="irParaContato(produto)"
+            >
+              Tenho interesse
+            </button>
           </div>
         </article>
       </div>
@@ -58,6 +66,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import API_URL from '../js/api.js'
 
 const BASE_URL = import.meta.env.BASE_URL
@@ -72,6 +81,16 @@ function imagemProduto(caminho) {
 const produtos = ref([])
 const carregando = ref(true)
 const erro = ref('')
+
+const router = useRouter()
+
+function irParaContato(produto) {
+  router.push({
+    path: '/contato',
+    query: { produto: produto.nome }
+  })
+}
+
 
 async function buscarProdutos() {
   carregando.value = true
@@ -226,4 +245,21 @@ onMounted(buscarProdutos)
     grid-template-columns: 1fr;
   }
 }
+
+.botao-interesse-produto {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #d71935;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao-interesse-produto:hover {
+  background: #ad1028;
+}
+
 </style>

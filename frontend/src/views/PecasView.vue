@@ -9,6 +9,19 @@
       </p>
     </section>
 
+    <section class="filtro-catalogo" aria-label="Pesquisa de peças">
+      <label for="filtro-pecas">Encontre uma peça</label>
+      <input
+        id="filtro-pecas"
+        type="search"
+        placeholder="Digite o nome de uma peça..."
+        autocomplete="off"
+      >
+      <p id="mensagem-filtro-pecas" class="mensagem-filtro-pecas" aria-live="polite" hidden>
+        Nenhuma peça encontrada. Tente outro termo.
+      </p>
+    </section>
+
     <section
       v-if="veiculoSelecionado || anoSelecionado"
       id="resultado-busca"
@@ -753,11 +766,27 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import API_URL from '../js/api.js'
+import { inicializarFiltroPecas } from '../js/filtro.js'
+import { inicializarBotoesInteresse } from '../js/interesse.js'
 
 const route = useRoute()
+
+let removerFiltroPecas
+
+let removerBotoesInteresse
+
+onMounted(() => {
+  removerFiltroPecas = inicializarFiltroPecas()
+  removerBotoesInteresse = inicializarBotoesInteresse()
+})
+
+onBeforeUnmount(() => {
+  removerFiltroPecas?.()
+  removerBotoesInteresse?.()
+})
 
 const nomesVeiculos = {
   onix: 'Onix',
@@ -828,6 +857,35 @@ watch(
 </script>
 
 <style scoped>
+.filtro-catalogo {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 0 25px;
+}
+
+.filtro-catalogo label {
+  display: block;
+  margin-bottom: 10px;
+  color: #102b68;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.filtro-catalogo input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #cbd2df;
+  border-radius: 7px;
+  font: inherit;
+  outline-color: #102b68;
+}
+
+.mensagem-filtro-pecas {
+  margin-top: 12px;
+  color: #d71935;
+  font-weight: 600;
+}
+
 .pecas-page {
   color: #102b68;
 }
